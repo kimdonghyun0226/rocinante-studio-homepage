@@ -11,11 +11,11 @@ export default function Contact() {
         </p>
       </div>
       <div className="contact-links">
-        <a href="https://github.com/" target="_blank" rel="noreferrer">
+        <span className="contact-link is-placeholder" aria-label="GitHub project link placeholder">
           <Github aria-hidden="true" />
-          <span>GitHub</span>
-        </a>
-        <a href="mailto:eastern@joycraftstudio.co.kr">
+          <span>GitHub project link coming soon</span>
+        </span>
+        <a className="contact-link" href="mailto:eastern@joycraftstudio.co.kr">
           <Mail aria-hidden="true" />
           <span>eastern@joycraftstudio.co.kr</span>
         </a>

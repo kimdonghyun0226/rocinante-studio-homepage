@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Don Quixote riding Rocinante</title>
+  <desc id="desc">A quiet line illustration of Don Quixote riding Rocinante, intended as a faint website watermark.</desc>
+  <defs>
+    <linearGradient id="stroke" x1="240" x2="1340" y1="640" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#49f2df" stop-opacity="0.55" />
+      <stop offset="0.48" stop-color="#8d6bff" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0.75" />
+    </linearGradient>
+    <radialGradient id="aura" cx="56%" cy="48%" r="48%">
+      <stop offset="0" stop-color="#8d6bff" stop-opacity="0.18" />
+      <stop offset="0.5" stop-color="#49f2df" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#050814" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#050814" fill-opacity="0" />
+  <ellipse cx="900" cy="440" rx="620" ry="330" fill="url(#aura)" />
+
+  <g fill="none" stroke="url(#stroke)" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-glow)">
+    <path d="M292 663c114-29 221-47 342-46 146 0 255 30 391 18 95-8 183-37 283-31" stroke-width="7" opacity="0.34" />
+    <path d="M365 711c183-56 325-44 497-31 145 11 238-18 394-74" stroke-width="3" opacity="0.32" />
+
+    <path d="M520 560c36-69 92-112 167-118 70-6 142 17 198 55 68 46 143 65 231 51" stroke-width="9" opacity="0.9" />
+    <path d="M663 435c24-63 73-102 142-118 55-13 116-10 179 12 41 14 75 35 105 65 22 22 47 36 79 40" stroke-width="8" opacity="0.86" />
+    <path d="M1072 398c67-6 131 18 177 66 20 21 31 45 33 72-61-18-118-14-172 13" stroke-width="8" opacity="0.82" />
+    <path d="M521 561c-46 18-89 11-130-22 52-9 89-32 112-70 30-50 73-73 128-68" stroke-width="7" opacity="0.78" />
+    <path d="M596 617c-28 39-39 80-32 123 32-37 61-68 87-93" stroke-width="8" opacity="0.72" />
+    <path d="M831 627c-5 48 6 88 34 119 15-43 30-79 46-108" stroke-width="8" opacity="0.72" />
+    <path d="M1063 598c8 43 32 78 72 103-1-46 5-82 19-110" stroke-width="8" opacity="0.72" />
+    <path d="M1204 554c38 18 80 23 126 14-43-21-75-50-97-88" stroke-width="7" opacity="0.68" />
+    <path d="M491 473c-37-28-55-63-54-104 36 22 71 42 106 59" stroke-width="6" opacity="0.66" />
+    <path d="M454 407c-46-6-84-25-113-58 49 2 91 10 125 25" stroke-width="5" opacity="0.55" />
+
+    <path d="M773 315c-19-52-16-96 8-132 21 47 48 89 82 126" stroke-width="7" opacity="0.82" />
+    <path d="M821 306c14-64 51-109 111-136 1 62 14 116 41 164" stroke-width="7" opacity="0.82" />
+    <path d="M882 302c19 34 54 54 103 59" stroke-width="5" opacity="0.75" />
+    <path d="M817 220c34-25 75-35 124-28" stroke-width="4" opacity="0.62" />
+
+    <path d="M811 286c-44 21-84 50-118 88" stroke-width="6" opacity="0.7" />
+    <path d="M930 332c48 25 87 62 118 109" stroke-width="6" opacity="0.68" />
+    <path d="M849 242c-52-55-85-96-99-123" stroke-width="5" opacity="0.72" />
+    <path d="M751 118c23 38 55 63 98 74" stroke-width="4" opacity="0.64" />
+
+    <path d="M906 169c53-35 105-63 156-84" stroke-width="4" opacity="0.7" />
+    <path d="M1062 85c-13 74-32 139-58 197" stroke-width="4" opacity="0.7" />
+    <path d="M737 387c-40 71-73 146-99 224" stroke-width="4" opacity="0.45" />
+    <path d="M970 389c-26 79-42 158-48 236" stroke-width="4" opacity="0.45" />
+
+    <path d="M648 446c80 42 174 56 283 43 76-9 151-5 225 11" stroke-width="4" opacity="0.5" />
+    <path d="M602 522c146-4 276 9 389 40 59 16 115 21 169 14" stroke-width="4" opacity="0.46" />
+  </g>
+
+  <g fill="#fff7e7" opacity="0.2">
+    <circle cx="510" cy="410" r="5" />
+    <circle cx="872" cy="262" r="4" />
+    <circle cx="1024" cy="418" r="3" />
+    <circle cx="1186" cy="510" r="4" />
+    <circle cx="736" cy="622" r="3" />
+  </g>
+</svg>

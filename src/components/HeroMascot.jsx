@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
-import AwakenMascot3D from './AwakenMascot3D.jsx';
+import { Suspense, lazy, useCallback, useState } from 'react';
+
+const AwakenMascot3D = lazy(() => import('./AwakenMascot3D.jsx'));
 
 const lines = [
   { text: '재미도 기술이다!', lang: 'ko-KR' },
@@ -64,7 +65,8 @@ export default function HeroMascot() {
   }, [speak]);
 
   return (
-    <div
+    <button
+      type="button"
       className={`hero-mascot${speaking ? ' is-speaking' : ''}${popping ? ' is-popping' : ''}`}
       onMouseEnter={wake}
       onMouseMove={trackPointer}
@@ -76,14 +78,6 @@ export default function HeroMascot() {
       onFocus={wake}
       onBlur={rest}
       onClick={talk}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          talk();
-        }
-      }}
-      role="button"
-      tabIndex={0}
       aria-label="Talk with Rocinante mascot"
     >
       <span className="hero-mascot-aura" aria-hidden="true" />
@@ -91,13 +85,15 @@ export default function HeroMascot() {
       <span className="hero-mascot-sparkle sparkle-b" aria-hidden="true" />
       <span className="hero-mascot-sparkle sparkle-c" aria-hidden="true" />
       <span className="hero-mascot-burst" aria-hidden="true" />
-      <img src="/images/horse-face.png" alt="Rocinante mascot" className="hero-mascot-image" />
+      <img src="/images/horse-face.png" alt="" className="hero-mascot-image" aria-hidden="true" />
       {(awake || speaking) && (
-        <AwakenMascot3D awake={awake || speaking} speaking={speaking} popping={popping} pointer={pointer} />
+        <Suspense fallback={null}>
+          <AwakenMascot3D awake={awake || speaking} speaking={speaking} popping={popping} pointer={pointer} />
+        </Suspense>
       )}
-      <div className="hero-mascot-bubble" aria-live="polite">
+      <span className="hero-mascot-bubble" aria-live="polite">
         {lines[lineIndex].text}
-      </div>
-    </div>
+      </span>
+    </button>
   );
 }

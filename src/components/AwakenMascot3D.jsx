@@ -5,7 +5,10 @@ import { Color } from 'three';
 import { SkeletonUtils } from 'three-stdlib';
 
 const MASCOT_MODEL_PATH = '/model/horse-mascot.glb';
-const BASE_ROTATION = { x: 0.06, y: -0.23, z: -0.02 };
+const MODEL_ROTATION = [0.04, 0.62, -0.03];
+const MODEL_POSITION = [0.02, 0.03, 0.14];
+const MODEL_SCALE = 0.9;
+const BASE_ROTATION = { x: MODEL_ROTATION[0], y: MODEL_ROTATION[1], z: MODEL_ROTATION[2] };
 const WARM_IVORY = new Color('#d8c8aa');
 const MOUTH_MORPH_NAMES = ['mouth_open', 'mouthOpen', 'Mouth_Open', 'MouthOpen'];
 
@@ -79,10 +82,10 @@ function MascotModel({ awake, speaking, popping, pointer }) {
     groupRef.current.rotation.y = damp(groupRef.current.rotation.y, targetRotationY, 0.07);
     groupRef.current.rotation.z = damp(groupRef.current.rotation.z, BASE_ROTATION.z + (speaking ? Math.sin(elapsed * 7.4) * 0.03 : 0), 0.08);
 
-    groupRef.current.position.x = damp(groupRef.current.position.x, pointer.x * 0.055, 0.08);
-    groupRef.current.position.y = damp(groupRef.current.position.y, 0.02 + bounce, 0.08);
-    groupRef.current.position.z = damp(groupRef.current.position.z, hoverLift * 0.62 + (speaking ? 0.14 : 0), 0.1);
-    groupRef.current.scale.setScalar(damp(groupRef.current.scale.x, 0.99 + talkPulse + popPulse, 0.12));
+    groupRef.current.position.x = damp(groupRef.current.position.x, MODEL_POSITION[0] + pointer.x * 0.055, 0.08);
+    groupRef.current.position.y = damp(groupRef.current.position.y, MODEL_POSITION[1] + bounce, 0.08);
+    groupRef.current.position.z = damp(groupRef.current.position.z, MODEL_POSITION[2] + hoverLift * 0.62 + (speaking ? 0.14 : 0), 0.1);
+    groupRef.current.scale.setScalar(damp(groupRef.current.scale.x, MODEL_SCALE + talkPulse + popPulse, 0.12));
 
     const mouthOpen = speaking ? clamp((Math.sin(elapsed * 11) + 1) * 0.28, 0, 0.56) : 0;
     mouthMorphsRef.current.forEach(({ influences, index }) => {
@@ -91,7 +94,7 @@ function MascotModel({ awake, speaking, popping, pointer }) {
   });
 
   return (
-    <group ref={groupRef} rotation={[BASE_ROTATION.x, BASE_ROTATION.y, BASE_ROTATION.z]} position={[0.06, 0.02, 0.14]} scale={0.84}>
+    <group ref={groupRef} rotation={MODEL_ROTATION} position={MODEL_POSITION} scale={MODEL_SCALE}>
       <Center>
         <primitive object={clonedScene} />
       </Center>

@@ -25,11 +25,11 @@ export default function Projects() {
         <p className="eyebrow">Projects</p>
         <h2>Playful projects, built with discipline.</h2>
       </div>
-      <div className="project-grid">
+      <div className="studio-card-grid project-grid">
         {projects.map((project, index) => (
-          <article className="project-card" key={project.name}>
+          <article className="studio-card project-card" key={project.name}>
             <div>
-              <p className="project-type">{project.type}</p>
+              <p className="card-kicker project-type">{project.type}</p>
               <h3>{project.name}</h3>
               <p>{project.text}</p>
             </div>

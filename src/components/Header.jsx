@@ -1,33 +1,34 @@
-import { ChevronDown, Compass, Menu, Sparkles, Wand2, X } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useRef, useState } from 'react';
 
 const links = [
-  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Philosophy', href: '#philosophy' },
+  { label: 'Lab', href: '#lab' },
   { label: 'Contact', href: '#contact' },
 ];
 
 const menuItems = [
-  {
-    icon: Compass,
-    title: 'Quixotic Direction',
-    text: 'Imaginative products with a clear point of view.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Playful Systems',
-    text: 'Tools, interfaces, and rituals that make people return.',
-  },
-  {
-    icon: Wand2,
-    title: 'AI Craft Lab',
-    text: 'Fast prototypes shaped into polished digital experiences.',
-  },
+  { label: 'About', href: '#about' },
+  { label: 'Team', href: '#team' },
+  { label: 'Philosophy', href: '#philosophy' },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [studioOpen, setStudioOpen] = useState(false);
+  const pointerOpeningRef = useRef(false);
+
+  const closeMenus = () => {
+    setOpen(false);
+    setStudioOpen(false);
+  };
+
+  const closeStudioOnBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setStudioOpen(false);
+    }
+  };
 
   return (
     <header className="site-header">
@@ -35,7 +36,10 @@ export default function Header() {
         <span className="brand-mark">
           <img src="/images/rocinante-logo.jpg" alt="" />
         </span>
-        <span>Rocinante Studio</span>
+        <span className="brand-text">
+          <span className="brand-name">Rocinante</span>
+          <span className="brand-studio">Studio</span>
+        </span>
       </a>
 
       <button
@@ -49,25 +53,49 @@ export default function Header() {
       </button>
 
       <nav className={open ? 'nav-links is-open' : 'nav-links'} aria-label="Primary navigation">
-        <div className="dropdown">
-          <button className="dropdown-trigger" type="button">
+        <div
+          className={studioOpen ? 'dropdown is-open' : 'dropdown'}
+          onPointerEnter={() => setStudioOpen(true)}
+          onPointerLeave={() => setStudioOpen(false)}
+          onFocus={() => {
+            if (!pointerOpeningRef.current) {
+              setStudioOpen(true);
+            }
+          }}
+          onBlur={closeStudioOnBlur}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              setStudioOpen(false);
+            }
+          }}
+        >
+          <button
+            className="dropdown-trigger"
+            type="button"
+            aria-expanded={studioOpen}
+            aria-controls="studio-menu"
+            aria-haspopup="true"
+            onPointerDown={() => {
+              pointerOpeningRef.current = true;
+            }}
+            onClick={() => {
+              setStudioOpen((value) => (pointerOpeningRef.current && value ? true : !value));
+              pointerOpeningRef.current = false;
+            }}
+          >
             Studio
             <ChevronDown aria-hidden="true" />
           </button>
-          <div className="dropdown-panel">
-            {menuItems.map(({ icon: Icon, title, text }) => (
-              <a href="#about" className="dropdown-item" key={title} onClick={() => setOpen(false)}>
-                <Icon aria-hidden="true" />
-                <span>
-                  <strong>{title}</strong>
-                  <small>{text}</small>
-                </span>
+          <div className="dropdown-panel" id="studio-menu">
+            {menuItems.map((item) => (
+              <a href={item.href} className="dropdown-item" key={item.label} onClick={closeMenus}>
+                <span>{item.label}</span>
               </a>
             ))}
           </div>
         </div>
         {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+          <a key={link.href} href={link.href} onClick={closeMenus}>
             {link.label}
           </a>
         ))}
